@@ -633,7 +633,7 @@ struct ColumnView: View {
                     // `body` it was a 12pt line adrift in a 118pt outline,
                     // reading as a caption for the empty space rather than as
                     // the ticket that belongs there. `titleCompact` is the
-                    // card title's size one weight down — present enough to
+                    // card title's size at regular weight — present enough to
                     // fill the slot it occupies, light and secondary enough to
                     // stay the ghost it is.
                     .font(BoardText.titleCompact(scale))

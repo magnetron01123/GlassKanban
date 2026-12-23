@@ -267,6 +267,12 @@ enum Board {
         RoundedRectangle(cornerRadius: 16 * scale, style: .continuous)
     }
     static let openCardShape = openCardShape(1)
+    /// What lifts the opened card off the dimmed board: one wide, soft
+    /// shadow on top of the resting contact shadow every card has. The
+    /// board's largest shadow, for the one thing held up in front of it —
+    /// lane cards keep their two small ones. A token since 23.12.2026; the
+    /// value stood inline in `TicketEditSheet` before.
+    static let openCardShadow = (color: Color.black.opacity(0.22), radius: CGFloat(30), y: CGFloat(12))
     /// Text margins in the opened card, wider than a lane card's for the same
     /// reason its type is larger: it is read, not scanned.
     static let openCardInset: CGFloat = 20
@@ -598,15 +604,25 @@ enum BoardText {
     //
     // Two sizes here meant the title jumped 13 → 15 plus a weight step on
     // every move, which read as the card being replaced rather than
-    // relocated. Weight alone carries "working lane" now, and the 13pt lane
-    // header sits further from both than it did from either before.
+    // relocated. Weight alone carries "working lane" now — semibold against
+    // regular, see `titleCompact` — and the 13pt lane header sits further
+    // from both than it did from either before.
 
     /// Card title in the working lanes — the board's primary content.
     static func title(_ scale: CGFloat) -> Font { .system(size: 15 * scale, weight: .semibold) }
     static let title = title(1)
     /// Card title in the single-line lanes, where a row is a list entry
-    /// rather than a ticket. Same size, one weight lighter.
-    static func titleCompact(_ scale: CGFloat) -> Font { .system(size: 15 * scale, weight: .medium) }
+    /// rather than a ticket. Same size, regular against the working lanes'
+    /// semibold.
+    ///
+    /// It was medium until 23.12.2026 — one step under semibold, and on
+    /// screen the step did not read: thirteen Backlog rows stood as heavy as
+    /// the two cards in work, so the lanes that only store outweighed the
+    /// lanes where work happens. Two weights with a rung between them is
+    /// also the ladder the system's own text styles use (regular for
+    /// content, semibold for emphasis); medium stays where it was measured
+    /// for a reason of its own — the size tab's letter, the fold line.
+    static func titleCompact(_ scale: CGFloat) -> Font { .system(size: 15 * scale, weight: .regular) }
     static let titleCompact = titleCompact(1)
     /// Lane header. Always paired with the secondary foreground: a header
     /// labels content, it is not content.

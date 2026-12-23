@@ -563,7 +563,12 @@ struct StatsPopover: View {
             HStack(alignment: .bottom, spacing: 2) {
                 ForEach(wrapped.last30) { day in
                     RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-                        .fill(day.didComplete ? AnyShapeStyle(Color.orange.gradient) : AnyShapeStyle(.quaternary))
+                        // Flat, not `.gradient` (24.12.2026): on the flame the
+                        // gradient is a state — the day's target reached —,
+                        // on thirty bars it was only shading, and it paled
+                        // each bar's top against the well. The system's own
+                        // charts draw their bars flat.
+                        .fill(day.didComplete ? AnyShapeStyle(Color.orange) : AnyShapeStyle(.quaternary))
                         .frame(height: barHeight(day, in: proxy.size.height))
                         .help(trendHelp(day))
                 }
