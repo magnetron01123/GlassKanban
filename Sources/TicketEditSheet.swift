@@ -141,7 +141,7 @@ struct TicketEditSheet: View {
         .clipShape(Board.openCardShape)
         .overlay { Board.openCardShape.strokeBorder(Board.cardBorder(contrast)) }
         .shadow(color: Board.cardShadowResting.color, radius: Board.cardShadowResting.radius, y: Board.cardShadowResting.y)
-        .shadow(color: .black.opacity(0.22), radius: 30, y: 12)
+        .shadow(color: Board.openCardShadow.color, radius: Board.openCardShadow.radius, y: Board.openCardShadow.y)
         // macOS assigns a freshly presented popover's first eligible text
         // field as first responder on its own — before anything SwiftUI's own
         // focus system can do about it. Both `@FocusState` (however it was

@@ -1593,7 +1593,8 @@ Nicht-Sehen.
   („Explizit abgelehnt": Spalten enden mit dem Inhalt). Weniger Leerfläche = Fenster kleiner
   ziehen
 - **Ein Titelmaß für alle Karten: 15pt** (bei Standardgröße) — Arbeitsspalten semibold,
-  Backlog und Erledigt medium. Beim Verschieben ändert sich die Titelgröße dadurch nie; was
+  Backlog und Erledigt regular (seit 23.12.2026, vorher medium; warum: CONCEPT.md,
+  „Abgleich mit Apples Web-Design"). Beim Verschieben ändert sich die Titelgröße dadurch nie; was
   sich ändert, ist der Detailgrad der Karte. Die 15 statt der früheren 14 für Lesbarkeit
   auf Distanz; der Rest der Skala bleibt unverändert (Spaltenkopf 13pt, sichtbar kleiner
   als beide Titel)

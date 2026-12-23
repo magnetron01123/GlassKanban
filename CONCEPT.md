@@ -725,6 +725,57 @@ in bestehende Mac-Konventionen ein (Verhalten wie ein System-Tooltip; warum das 
 trotzdem ein eigenes zeichnet, steht in `BoardTooltip.swift`). Konkret
 angewendet z. B. am Spaltenkopf, dessen Tooltip das WIP-Limit erklärt.
 
+### Abgleich mit Apples Web-Design (23.12.2026)
+
+Auf Wunsch des Nutzers gegen das „Apple"-DESIGN.md von getdesign.md geprüft. Das Dokument
+beschreibt **apple.com** — eine Marketing-Website aus bildschirmfüllenden Produktkacheln —,
+nicht die Gestaltung von Mac-Apps. Es ist deshalb Prüfstein, nicht Vorlage: Übernommen
+wird, was auf einem Board trägt, das den ganzen Tag offen steht; die Datei selbst liegt
+nicht im Projekt, die Tokens bleiben in `DesignSystem.swift`.
+
+**Geändert:**
+
+- **Titel in Backlog und Erledigt: regular statt medium.** Apples Leiter kennt kein
+  Gewicht 500 (300/400/600/700); auch die Textstile von macOS setzen Inhalt regular und
+  Betonung halbfett. Am Bildschirm war der eine Schritt medium → semibold nicht zu lesen:
+  13 Backlog-Zeilen standen so schwer wie die zwei Karten in Arbeit, die Ablage übertönte
+  die Arbeit. Jetzt führen die Arbeitsspalten (Prinzip 3: WIP ist, worum es geht), die
+  Ablage liest sich als Liste (Prinzip 1). Größe und Farbe bleiben, der Titel wechselt
+  beim Verschieben weiter nur sein Gewicht. Medium bleibt, wo es einzeln begründet ist:
+  Buchstabe des Größen-Reiters (gemessen 01.10.2026), Falz-Zeile, Tooltip-Kopf.
+- **Schatten der geöffneten Karte als Token** (`Board.openCardShadow`). Der Wert stand
+  inline — und ist zufällig genau Apples einziger Schatten (22 % Schwarz, Radius 30): der
+  für das eine Ding, das vor der Fläche gehalten wird. Keine sichtbare Änderung.
+
+- **Balken der letzten 30 Tage flach statt mit Verlauf** (24.12.2026, zweiter Durchgang
+  über Statistik, Finden und geöffnete Karte). Apple führt keinen einzigen dekorativen
+  Verlauf. An der Flamme ist der Verlauf ein Zustand (Tagesziel erreicht) und bleibt; an
+  dreißig Balken war er nur Schattierung und ließ ihre Oberkante gegen die Mulde
+  verblassen. Flach lesen sich die Höhen klarer, und so zeichnet das System seine
+  eigenen Diagramme.
+
+**Deckt sich bereits, nichts zu tun:** eine Interaktionsfarbe (hier die Akzentfarbe des
+Systems statt eines festen Blaus); Tiefe über Flächenwechsel und Haarlinie (Kartenkontur
+10 % gegen Apples 8 %); Papierweiß und das Off-White erledigter Karten (0,97 ≈ `#f5f5f7`);
+Textfarbe aus dem System statt reinem Schwarz; Kapsel für Wert-Chips; Kartenradius 11;
+8er-Raster mit 20 pt zwischen den Spalten; keine dekorativen Verläufe; die engere
+Laufweite großer Schrift bringt die Systemschrift je Größe selbst mit.
+
+**Verworfen:**
+
+| Apples Regel | Warum hier nicht |
+|---|---|
+| Festes Blau `#0066cc` für alles Klickbare | Die App folgt der Akzentfarbe des Systems (oben); ein festes Blau überginge die Einstellung des Nutzers. Teal (WIP), Orange und Rot (Fälligkeit) sind Bedeutung, kein zweiter Akzent |
+| Kein Schatten auf Karten | Das Tiefenmodell ist gemessen: Papier liegt *auf* der Mulde. Apple gibt seinen einen Schatten dem Gegenstand, der auf einer Fläche ruht — hier ist das die Karte |
+| Fließtext 17 px, 80 px Luft je Abschnitt | Maße einer Seite, die man durchscrollt. Das Board wird überflogen, die Schriftgrade folgen macOS (11/12/13/15) |
+| Radius 18 für Karten-Container | Die Mulde (14) hält die Stufung Fenster → Mulde → Karte (11); 18 gilt bei Apple frei stehenden Kacheln auf einer Seite |
+| Druckzustand `scale(0.95)` auf jedem Knopf | Web-Idiom. Mac-Knöpfe antworten über das System; Bewegung gehört hier Ereignissen auf dem Board |
+| Dunkle Flächen um `#272729` | Im dunklen Board gilt „erhöht = heller": Papier 0,25 über der Mulde. Apples Werte sind Seitenhintergründe, keine Karten |
+| Suchfeld als Pille | Am Bild geprüft (24.12.2026): Das Feld teilt seine Rundung mit den drei Menüknöpfen darunter; eine Pille stünde im Popover allein. Der Grund im Code („Kapsel liest sich als Wert") steht weiter |
+| Zeilenabstand 1,47 für Fließtext | In der geöffneten Karte als Variante gebaut und angesehen: Notizen sind hier Listen, kaum Prosa, der Gewinn ist klein, und die geöffnete Karte soll dieselbe Karte bleiben wie in der Spalte, nur näher |
+| Gewicht 600 statt 700 für Überschriften | 700 steht nur an drei Stellen: den Prioritätsmarken und zwei Hinweis-Köpfen im Systemstil `.headline`. Der Systemstil ist hier das Nativere; bei den Marken wäre der Schritt bei 15 pt kaum zu sehen (nicht gebaut) |
+| Abstände nur auf 8/12/16/24 | Die 14 pt in Statistik und Finden sind das Innenmaß der Popover und in sich einheitlich; auf 16 zu gehen änderte die Größe beider Popover ohne sichtbaren Gewinn (nicht gebaut) |
+
 ### Das App-Icon: das Zeichen der Menüleiste, groß (28.09.2026)
 
 Das Icon zeigt dasselbe Zeichen wie die Menüleiste: einen Rahmen mit vier Spuren. Der
